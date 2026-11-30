@@ -1071,9 +1071,8 @@
 				showError( errorBox, problem );
 				return;
 			}
-			var publishing = status === 'published';
 			setBusy( true );
-			$( 'saved-msg' ).textContent = publishing ? t.publishing : t.saving;
+			$( 'saved-msg' ).textContent = t.saving;
 
 			api( 'POST', 'sets', payload( status ) ).then( function ( res ) {
 				var wasLive = state.status === 'published';
@@ -1106,6 +1105,10 @@
 				}
 				$( 'saved-msg' ).textContent = msg;
 				renderState();
+				// The first publish brings the share panel up: bring it into view.
+				if ( ! wasLive && res.status === 'published' && ! $( 'share' ).hidden ) {
+					$( 'share' ).scrollIntoView( { behavior: 'smooth', block: 'center' } );
+				}
 			} ).catch( function ( err ) {
 				$( 'saved-msg' ).textContent = '';
 				showError( errorBox, err.message );
@@ -1118,12 +1121,14 @@
 			var live = state.status === 'published';
 			var line = $( 'state-line' );
 			line.textContent = ! state.id ? t.stateNew : ( live ? t.stateLive : t.stateDraft );
-			$( 'save' ).textContent = live ? t.saveChanges : t.saveDraft;
-			$( 'publish' ).hidden = live;
+			// Save draft is for drafts only; once live, the primary button saves
+			// the changes and keeps the set published (as Drill's refreshApprove()).
+			$( 'save' ).hidden = live;
+			$( 'publish' ).textContent = live ? t.saveChanges : t.publish;
 			$( 'unpublish' ).hidden = ! live;
 
 			var preview = $( 'preview' );
-			preview.hidden = ! state.id || ! state.url || live;
+			preview.hidden = ! state.url;
 			if ( state.url ) {
 				preview.href = state.url;
 			}
@@ -1139,7 +1144,7 @@
 		}
 
 		$( 'save' ).addEventListener( 'click', function () {
-			save( state.status === 'published' ? 'published' : 'draft' );
+			save( 'draft' );
 		} );
 		$( 'publish' ).addEventListener( 'click', function () {
 			save( 'published' );
