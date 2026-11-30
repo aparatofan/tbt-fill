@@ -143,7 +143,6 @@ class TBTF_Teacher {
 			'tooLong'         => __( 'Phrase %d has too many words.', 'tbt-fill' ),
 			'needTitle'       => __( 'Give the set a title.', 'tbt-fill' ),
 			'saving'          => __( 'Saving…', 'tbt-fill' ),
-			'publishing'      => __( 'Publishing and making the audio — this can take a little while…', 'tbt-fill' ),
 			'savedDraft'      => __( 'Draft saved.', 'tbt-fill' ),
 			'savedLive'       => __( 'Saved. Students see the changes straight away.', 'tbt-fill' ),
 			'published'       => __( 'Published. Share the link or the QR code with your students.', 'tbt-fill' ),
@@ -157,9 +156,8 @@ class TBTF_Teacher {
 			'networkError'    => __( 'Something went wrong. Check your connection and try again.', 'tbt-fill' ),
 			'noPlayerPage'    => __( 'Saved, but an administrator has not chosen the student page yet, so there is no link.', 'tbt-fill' ),
 			'noLesson'        => __( 'Any lesson', 'tbt-fill' ),
-			'saveDraft'       => __( 'Save draft', 'tbt-fill' ),
 			'saveChanges'     => __( 'Save changes', 'tbt-fill' ),
-			'publish'         => __( 'Publish', 'tbt-fill' ),
+			'publish'         => __( 'Approve and publish', 'tbt-fill' ),
 			'stateDraft'      => __( 'Draft — students cannot open it yet.', 'tbt-fill' ),
 			'stateLive'       => __( 'Published — students with the link can play.', 'tbt-fill' ),
 			'stateNew'        => __( 'Not saved yet.', 'tbt-fill' ),
@@ -742,17 +740,17 @@ class TBTF_Teacher {
 				</div>
 			</section>
 
-			<section class="tbtf-stage">
+			<section class="tbtf-stage" data-stage="3">
 				<div class="tbtf-stage-card">
 					<div class="tbtf-stage-head">
-						<h2 class="tbtf-stage-title"><b>3</b> <?php esc_html_e( 'Publish and share', 'tbt-fill' ); ?></h2>
+						<h2 class="tbtf-stage-title"><b>3</b> <?php esc_html_e( 'Approve and share', 'tbt-fill' ); ?></h2>
 						<p class="tbtf-stage-sub" data-role="state-line"></p>
 					</div>
 
 					<div class="tbtf-save-row">
 						<button type="button" class="tbtf-btn tbtf-btn--ghost" data-role="save"><?php esc_html_e( 'Save draft', 'tbt-fill' ); ?></button>
 						<a class="tbtf-btn tbtf-btn--ghost" data-role="preview" href="#" target="_blank" rel="noopener" hidden><?php esc_html_e( 'Preview as a student', 'tbt-fill' ); ?></a>
-						<button type="button" class="tbtf-btn tbtf-btn--primary" data-role="publish"><?php esc_html_e( 'Publish', 'tbt-fill' ); ?></button>
+						<button type="button" class="tbtf-btn tbtf-btn--primary" data-role="publish"><?php esc_html_e( 'Approve and publish', 'tbt-fill' ); ?></button>
 						<button type="button" class="tbtf-linkbtn" data-role="unpublish" hidden><?php esc_html_e( 'Back to draft', 'tbt-fill' ); ?></button>
 					</div>
 					<p class="tbtf-saved-msg" data-role="saved-msg" role="status" aria-live="polite"></p>

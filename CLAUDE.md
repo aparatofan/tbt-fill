@@ -17,6 +17,7 @@ Keep this file concise. It is loaded at the start of every Claude Code session.
 - Main bootstrap: `tbt-fill.php`. Server-side logic: `includes/`. Assets: `assets/`. Standalone tests: `tests/`.
 - Spec: `docs/FILL-SPEC-v1.0.md`. The approved prototype `docs/fill-prototype.html` is the reference for game behaviour, timing, layout and animation. Where spec and prototype disagree, ask Mariusz.
 - Sibling plugin with the same conventions: `aparatofan/translation-drill`.
+- The last builder stage follows docs/APPROVE-AND-SHARE-STANDARD.md; Drill is the reference.
 
 ## Architecture to preserve
 
