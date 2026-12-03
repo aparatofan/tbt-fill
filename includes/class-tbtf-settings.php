@@ -186,10 +186,16 @@ class TBTF_Settings {
 						<th scope="row"><label for="tbtf_elevenlabs_api_key"><?php esc_html_e( 'API key', 'tbt-fill' ); ?></label></th>
 						<td>
 							<input type="password" name="tbtf_elevenlabs_api_key" id="tbtf_elevenlabs_api_key" class="regular-text" autocomplete="off" value=""
-								placeholder="<?php echo 'own' === $source ? esc_attr__( 'Saved — leave blank to keep', 'tbt-fill' ) : ''; ?>">
+								placeholder="<?php echo '' !== (string) get_option( 'tbtf_elevenlabs_api_key', '' ) ? esc_attr__( 'Saved — leave blank to keep', 'tbt-fill' ) : ''; ?>">
 							<p class="description">
 								<?php
-								if ( 'flashcards' === $source ) {
+								if ( 'hub' === $source ) {
+									printf(
+										/* translators: %s: link to TBT → AI Keys */
+										esc_html__( 'Using Fill\'s ElevenLabs key from %s. A key here is only a fallback.', 'tbt-fill' ),
+										'<a href="' . esc_url( admin_url( 'admin.php?page=tbt-hub-ai-keys' ) ) . '">TBT → AI Keys</a>'
+									);
+								} elseif ( 'flashcards' === $source ) {
 									esc_html_e( 'Currently using the key saved in TBT Flashcards. Enter a key here only if Fill should use a different one.', 'tbt-fill' );
 								} elseif ( 'own' === $source ) {
 									esc_html_e( 'Stored server-side and never sent to the browser. Leave blank to keep it; enter a single dash (-) to remove it and fall back to TBT Flashcards\' key.', 'tbt-fill' );
