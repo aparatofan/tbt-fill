@@ -57,6 +57,11 @@ class TBTF_Audio {
 	 * @return string
 	 */
 	public static function api_key() {
+		// TBT → AI Keys (TBT Hub 1.7.0+): Fill's own ElevenLabs key there wins,
+		// so Fill's audio is paid and counted separately (1.10.0).
+		if ( class_exists( 'TBT_AI' ) && '' !== TBT_AI::audio_key( 'fill' ) ) {
+			return TBT_AI::audio_key( 'fill' );
+		}
 		$own = trim( (string) get_option( 'tbtf_elevenlabs_api_key', '' ) );
 		if ( '' !== $own ) {
 			return $own;
@@ -65,11 +70,14 @@ class TBTF_Audio {
 	}
 
 	/**
-	 * Where the key comes from: 'own', 'flashcards' or ''.
+	 * Where the key comes from: 'hub', 'own', 'flashcards' or ''.
 	 *
 	 * @return string
 	 */
 	public static function key_source() {
+		if ( class_exists( 'TBT_AI' ) && '' !== TBT_AI::audio_key( 'fill' ) ) {
+			return 'hub';
+		}
 		if ( '' !== trim( (string) get_option( 'tbtf_elevenlabs_api_key', '' ) ) ) {
 			return 'own';
 		}
@@ -316,6 +324,11 @@ class TBTF_Audio {
 				),
 			)
 		);
+		self::log(
+			self::CHEER_PROMPT,
+			! is_wp_error( $response ) && 200 === (int) wp_remote_retrieve_response_code( $response ),
+			is_wp_error( $response ) ? 0 : (int) wp_remote_retrieve_response_code( $response )
+		);
 		$ok = ! is_wp_error( $response )
 			&& 200 === (int) wp_remote_retrieve_response_code( $response )
 			&& strlen( (string) wp_remote_retrieve_body( $response ) ) > 0
@@ -324,6 +337,16 @@ class TBTF_Audio {
 			set_transient( 'tbtf_cheer_failed', 1, HOUR_IN_SECONDS );
 		}
 		return $ok;
+	}
+
+	/**
+	 * Count one ElevenLabs call (characters sent) in TBT → AI Keys → Spend.
+	 * A no-op without TBT Hub 1.7.0+ (1.10.0).
+	 */
+	private static function log( $text, $ok, $code ) {
+		if ( class_exists( 'TBT_AI' ) ) {
+			TBT_AI::log_audio( 'fill', mb_strlen( (string) $text, 'UTF-8' ), (bool) $ok, (int) $code, $ok ? '' : 'ElevenLabs HTTP ' . (int) $code );
+		}
 	}
 
 	/**
@@ -362,10 +385,13 @@ class TBTF_Audio {
 			)
 		);
 		if ( is_wp_error( $response ) ) {
+			self::log( $text, false, 0 );
 			return '';
 		}
 		$code = (int) wp_remote_retrieve_response_code( $response );
 		$body = (string) wp_remote_retrieve_body( $response );
-		return ( 200 === $code && strlen( $body ) > 0 ) ? $body : '';
+		$ok   = 200 === $code && strlen( $body ) > 0;
+		self::log( $text, $ok, $code );
+		return $ok ? $body : '';
 	}
 }
